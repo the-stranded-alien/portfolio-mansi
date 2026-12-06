@@ -65,7 +65,7 @@ export default function Footer({ personalData }) {
         </div>
       </div>
       <div aria-hidden="true" className="select-none overflow-hidden px-[2vw] pb-4">
-        <div data-bigname className="display flex justify-center whitespace-nowrap text-[14.5vw] uppercase leading-[0.9]">
+        <div data-bigname className="display flex justify-center whitespace-nowrap text-[10vw] uppercase leading-[0.9] sm:text-[9vw] lg:text-[8.5vw] xl:text-[8rem]">
           {(personalData?.name || '').split('').map((ch, i, arr) => (
             <span
               key={i}
