@@ -1,0 +1,161 @@
+{
+  "personal": {
+    "name": "Mansi Roongta",
+    "title": "HR & Talent Acquisition Professional",
+    "titleLines": ["HR & Talent Acquisition Professional", "Recruitment · HR Operations · Team Coordination"],
+    "email": "roongtamansi24@gmail.com",
+    "phone": "+91-6263798496",
+    "bio": "HR professional with 5+ years of experience across IT recruitment, HR service delivery, team coordination, reporting, and marketing communications.",
+    "tagline": "People-focused HR, thoughtful hiring, and dependable team support.",
+    "buzzWords": ["Human resources", "Talent acquisition", "HR operations", "Team coordination", "People-first hiring"],
+    "social": {
+      "linkedin": "https://www.linkedin.com/in/mansi-roongta-8b81b9257",
+      "website": "https://mansi.heyfolio.me"
+    },
+    "stats": [
+      { "n": "5", "suffix": "+", "label": "Years across hiring and marketing" },
+      { "n": "100", "suffix": "+", "label": "Concurrent IT mandates managed" },
+      { "n": "30", "suffix": "%", "label": "Faster time to shortlist" },
+      { "n": "25", "suffix": "%", "label": "More candidate responses" }
+    ],
+    "stickers": ["People first", "HR + recruitment", "Team coordination"]
+  },
+  "about": {
+    "description": "I am an HR professional with experience across talent acquisition, HR service delivery, team coordination, and reporting. My work includes end-to-end IT recruitment, high-volume and niche hiring, candidate engagement, client coordination, and recruitment operations. I bring a practical, people-focused approach supported by structured search, accurate ATS records, and clear communication.",
+    "highlights": [
+      "Manage 100+ concurrent IT requirements across Azure, DevOps, data engineering, AI/ML, fintech, and Oracle roles.",
+      "Coordinate sourcing, screening, shortlisting, candidate outreach, client-specific reporting, and recruitment pipeline tracking.",
+      "Improved time-to-shortlist by about 30%, reduced manual screening effort by about 40%, and increased passive candidate response rates by about 25% using focused search and AI-assisted workflows.",
+      "Led a two-member recruitment team with daily targets, KPI monitoring, and a structured review cadence."
+    ],
+    "interests": ["End-to-end recruitment", "Niche and volume hiring", "Candidate experience", "Talent pipelining", "AI in recruitment"],
+    "profiles": [
+      { "name": "LinkedIn", "url": "https://www.linkedin.com/in/mansi-roongta-8b81b9257", "icon": "linkedin" }
+    ]
+  },
+  "workExperience": {
+    "subtitle": "End-to-end IT recruitment across enterprise technology roles, with earlier experience in communications and marketing."
+  },
+  "work": [
+    {
+      "id": 1,
+      "company": "Task Staffing (TCS)",
+      "position": "Senior Consultant — Talent Acquisition",
+      "startDate": "November 2025",
+      "endDate": "Present",
+      "description": "Managing high-volume technology hiring for enterprise clients across specialist IT domains.",
+      "achievements": [
+        "Manage 100+ concurrent requirements for TCS, Accenture, Harman, and Hexaware across Azure, DevOps, data engineering, AI/ML, fintech, and Oracle.",
+        "Reduced time-to-shortlist by about 30% with focused Boolean searches; use AI tools to draft ATS-aligned job descriptions about 50% faster.",
+        "Use AI-assisted screening to reduce manual effort by about 40%; maintain over 95% data accuracy in iSmart ATS.",
+        "Create client-specific MIS dashboards and meet reporting SLAs with no breaches."
+      ],
+      "technologies": ["IT Recruitment", "Boolean Search", "AI-assisted Screening", "iSmart ATS", "MIS Dashboards"]
+    },
+    {
+      "id": 2,
+      "company": "Qualite Manpower",
+      "position": "Senior Talent Acquisition Associate",
+      "startDate": "January 2025",
+      "endDate": "October 2025",
+      "description": "Sourced and placed candidates for enterprise technology clients and coordinated a small recruitment team.",
+      "achievements": [
+        "Supported hiring for five clients, including Tech Mahindra and Accenture; improved offer-to-joining ratio by about 20%.",
+        "Used personalised, AI-assisted LinkedIn outreach to increase passive candidate response rates by about 25%.",
+        "Managed a two-member team with daily targets, KPI tracking, and regular reviews."
+      ],
+      "technologies": ["Talent Sourcing", "LinkedIn Outreach", "Team Coordination", "KPI Tracking"]
+    },
+    {
+      "id": 3,
+      "company": "Anri Solutions HR Services Pvt. Ltd.",
+      "position": "HR Executive",
+      "startDate": "May 2024",
+      "endDate": "December 2024",
+      "description": "Led end-to-end IT recruitment for PwC, delivering fast shortlists and improving resume-to-interview conversion by about 15%.",
+      "achievements": ["Used AI tools to generate Boolean search strings from job descriptions, reducing manual setup time by about 35%."],
+      "technologies": ["End-to-end Recruitment", "PwC Hiring", "Boolean Search"]
+    },
+    {
+      "id": 4,
+      "company": "Officerio Private Limited",
+      "position": "Technical IT Recruiter",
+      "startDate": "May 2022",
+      "endDate": "May 2024",
+      "description": "Sourced candidates across Naukri, Monster, and LinkedIn for a broad range of technology roles.",
+      "achievements": ["Maintained a shortlist-to-interview rate above 70% across 10+ IT roles.", "Recognised as Best Performer of the Month for quality candidate shortlists."],
+      "technologies": ["Naukri", "Monster", "LinkedIn", "IT Recruitment"]
+    },
+    {
+      "id": 5,
+      "company": "Recruit Wire Services",
+      "position": "HR Intern",
+      "startDate": "December 2021",
+      "endDate": "May 2022",
+      "description": "Screened candidates for non-IT roles at BYJU'S and Teleperformance while supporting 10+ open positions."
+    },
+    {
+      "id": 6,
+      "company": "Daur Communications",
+      "position": "Marketing & Brand Executive",
+      "startDate": "August 2020",
+      "endDate": "August 2021",
+      "description": "Managed social channels and brand campaigns for B2B and B2C clients in media and services.",
+      "achievements": [
+        "Owned content calendars, brand voice, and community engagement across Instagram, LinkedIn, Facebook, and Twitter.",
+        "Produced campaign copy, ad creatives, and performance reports; partnered with designers to keep brand identity consistent.",
+        "Tracked results in Google Analytics and social insights, earning a Star Performer award for campaign results."
+      ],
+      "technologies": ["Social Media", "Brand Campaigns", "Content Marketing", "Google Analytics"]
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "institution": "Prestige Institute of Management, Gwalior",
+      "degree": "MBA",
+      "field": "Finance & Marketing",
+      "startDate": "2019",
+      "endDate": "2021",
+      "description": "Master of Business Administration with specialisations in Finance and Marketing."
+    },
+    {
+      "id": 2,
+      "institution": "Amity University, Madhya Pradesh",
+      "degree": "B.Com (Hons.)",
+      "field": "Finance",
+      "startDate": "2016",
+      "endDate": "2019",
+      "description": "Honours degree in Commerce with a focus on Finance."
+    }
+  ],
+  "skills": {
+    "HR & Recruitment": ["End-to-end IT recruitment", "Volume hiring", "Lateral and niche hiring", "Talent pipelining", "Candidate screening", "Candidate engagement"],
+    "HR Operations & Payroll": ["Payroll management", "HR administration", "Employee records", "Onboarding and offboarding coordination", "Leave and attendance administration", "HR documentation"],
+    "HR Analytics & Systems": ["HR analytics", "MIS dashboards", "iSmart ATS and HRIS", "Recruitment funnel reporting", "Pipeline tracking", "Data accuracy", "Workforce insights"],
+    "Sourcing & Selection": ["Boolean search", "Resume shortlisting", "Naukri", "LinkedIn Recruiter", "Monster", "Offer-to-joining follow-through"],
+    "People & Team Coordination": ["Client coordination", "Team handling (2 FTEs)", "Target setting", "KPI monitoring", "Structured review cadence", "Employee lifecycle coordination"],
+    "AI in HR Workflows": ["ATS-aligned job descriptions", "AI-assisted screening", "Personalised candidate outreach", "Hiring market insights"]
+  },
+  "certifications": [
+    { "id": 1, "title": "Certification in Human Resource Management", "institute": "Great Learning Academy" },
+    { "id": 2, "title": "Google Analytics for Beginners", "institute": "Google Analytics Academy", "date": "2020" }
+  ],
+  "recognition": [
+    { "title": "Star Performer", "organization": "Daur Communications", "detail": "Recognised for social media management and brand campaigns that increased client engagement." },
+    { "title": "Best Performer of the Month", "organization": "Officerio Private Limited", "detail": "Recognised for the highest volume of quality candidate shortlists within the team." }
+  ],
+  "plannedCertifications": [],
+  "resume": {
+    "pdfUrl": "/Mansi-Roongta-Resume.pdf",
+    "lastUpdated": "2026-07-01",
+    "sections": {
+      "summary": "Results-driven professional with 5+ years spanning IT talent acquisition and marketing. Managed 100+ concurrent mandates for enterprise clients across technology domains, alongside hands-on brand, media, and communications experience. MBA in Finance & Marketing.",
+      "highlights": [
+        "Managed 100+ concurrent IT requirements across multiple enterprise clients.",
+        "Reduced time-to-shortlist by about 30% using focused Boolean search.",
+        "Improved passive candidate response rates by about 25% with personalised outreach."
+      ]
+    }
+  }
+}

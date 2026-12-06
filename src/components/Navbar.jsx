@@ -1,0 +1,186 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { animate, createTimeline, stagger, utils } from 'animejs';
+import { useTheme } from '../contexts/ThemeContext';
+import { useTour } from '../contexts/TourContext';
+import { SECTIONS } from '../lib/sections';
+import { prefersReduced } from '../lib/motion';
+import { Close, ExitFullScreen, FullScreen, Menu, Moon, Sun, SunDim } from './icons';
+
+const THEME_BTNS = [
+  { id: 'light', label: 'Light theme', Icon: Sun },
+  { id: 'dim', label: 'Paper theme', Icon: SunDim },
+  { id: 'dark', label: 'Dark theme', Icon: Moon },
+];
+
+function ThemeSwitch() {
+  const { theme, setTheme } = useTheme();
+  const knob = useRef(null);
+  const idx = THEME_BTNS.findIndex((t) => t.id === theme);
+  useLayoutEffect(() => {
+    animate(knob.current, { x: idx * 34, duration: prefersReduced() ? 0 : 520, ease: 'outElastic(1, .7)' });
+  }, [idx]);
+  return (
+    <div className="glass relative flex rounded-xl border-[2.5px] border-line p-[3px] shadow-[3px_3px_0_var(--shadow-ink)]" role="radiogroup" aria-label="Colour theme">
+      <div ref={knob} className="absolute left-[3px] top-[3px] h-[34px] w-[34px] rounded-lg border-2 border-line bg-amber" aria-hidden="true" />
+      {THEME_BTNS.map(({ id, label, Icon }) => (
+        <button
+          key={id}
+          role="radio"
+          aria-checked={theme === id}
+          aria-label={label}
+          title={label}
+          onClick={() => setTheme(id)}
+          className={`relative z-10 grid h-[34px] w-[34px] place-items-center rounded-lg ${theme === id ? 'text-[#101510]' : 'text-ink-2'}`}
+        >
+          <Icon size={17} />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function Navbar({ personalData }) {
+  const location = useLocation();
+  const { visited } = useTour();
+  const [open, setOpen] = useState(false);
+  const [full, setFull] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const bar = useRef(null);
+  const links = useRef(null);
+  const pill = useRef(null);
+  const sheet = useRef(null);
+
+  // Entrance
+  useEffect(() => {
+    if (prefersReduced()) return;
+    animate(bar.current, { y: [-120, 0], opacity: [0, 1], duration: 1100, delay: 200, ease: 'outExpo' });
+    if (links.current) {
+      animate(links.current.querySelectorAll('a'), { y: [-24, 0], opacity: [0, 1], duration: 800, delay: stagger(40, { start: 450 }), ease: 'outExpo' });
+    }
+  }, []);
+
+  // Active pill slides (and squashes) to the current link
+  useLayoutEffect(() => {
+    if (!links.current || !pill.current) return;
+    const active = links.current.querySelector(`[data-path="${location.pathname}"]`);
+    if (!active) {
+      utils.set(pill.current, { opacity: 0 });
+      return;
+    }
+    const color = SECTIONS.find((s) => s.path === location.pathname)?.color;
+    animate(pill.current, {
+      x: active.offsetLeft,
+      width: active.offsetWidth,
+      opacity: 1,
+      backgroundColor: color,
+      scaleY: [0.6, 1],
+      duration: prefersReduced() ? 0 : 650,
+      ease: 'outElastic(1, .75)',
+    });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const onFs = () => setFull(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', onFs);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('fullscreenchange', onFs);
+    };
+  }, []);
+
+  useEffect(() => setOpen(false), [location.pathname]);
+
+  // Mobile sheet
+  useEffect(() => {
+    if (!open || !sheet.current) return undefined;
+    document.documentElement.style.overflow = 'hidden';
+    const reduce = prefersReduced();
+    const tl = createTimeline({ defaults: { ease: 'outExpo', duration: reduce ? 0 : 700 } });
+    tl.add(sheet.current, { clipPath: ['circle(0% at 100% 0%)', 'circle(150% at 100% 0%)'], duration: reduce ? 0 : 800, ease: 'inOutQuart' })
+      .add(sheet.current.querySelectorAll('[data-item]'), { x: [-80, 0], opacity: [0, 1], delay: stagger(45) }, '-=350');
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      tl.revert();
+    };
+  }, [open]);
+
+  const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+  const initials = (personalData?.name || 'S G').split(' ').map((p) => p[0]).join('');
+
+  return (
+    <>
+      <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
+        <nav
+          ref={bar}
+          aria-label="Main"
+          className={`glass glass-liquid mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border-[2.5px] border-line px-3 py-2.5 transition-shadow duration-300 ${
+            scrolled ? 'shadow-[6px_6px_0_var(--shadow-ink)]' : 'shadow-[3px_3px_0_var(--shadow-ink)]'
+          }`}
+        >
+          <Link to="/" className="group flex items-center gap-3" aria-label="Home">
+            <span className="display grid h-11 w-11 place-items-center rounded-xl border-[2.5px] border-line bg-violet text-lg text-white shadow-[3px_3px_0_var(--shadow-ink)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+              {initials}
+            </span>
+            <span className="hidden text-[17px] font-extrabold tracking-tight sm:block">{personalData?.name}</span>
+          </Link>
+
+          <div ref={links} className="relative hidden items-center xl:flex">
+            <div ref={pill} aria-hidden="true" className="absolute left-0 top-0 h-full rounded-lg border-2 border-line opacity-0" style={{ width: 0 }} />
+            {SECTIONS.map((s) => {
+              const active = location.pathname === s.path;
+              return (
+                <Link
+                  key={s.path}
+                  to={s.path}
+                  data-path={s.path}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative z-10 rounded-lg px-3 py-2 text-[13.5px] font-bold transition-colors ${active ? 'text-[#101510]' : 'text-ink-2 hover:text-ink-1'}`}
+                >
+                  {s.name}
+                  {visited.has(s.path) && !active && (
+                    <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-teal" aria-label="(visited)" />
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <ThemeSwitch />
+            <button onClick={toggleFull} className="icon-btn hidden sm:inline-grid" aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>
+              {full ? <ExitFullScreen size={17} /> : <FullScreen size={17} />}
+            </button>
+            <button onClick={() => setOpen((o) => !o)} className="icon-btn xl:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+              {open ? <Close size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {open && (
+        <div ref={sheet} className="fixed inset-0 z-40 overflow-y-auto bg-violet pt-24 text-white" style={{ clipPath: 'circle(0% at 100% 0%)' }}>
+          <ul className="mx-auto flex max-w-xl flex-col gap-1 px-6 pb-10">
+            {SECTIONS.map((s) => (
+              <li key={s.path} data-item>
+                <Link to={s.path} className="group flex items-baseline gap-4 border-b-[3px] border-white/25 py-2.5">
+                  <span className="mono text-sm font-bold opacity-70">{s.num}</span>
+                  <span className={`display text-[11vw] uppercase leading-none transition-transform duration-300 group-hover:translate-x-3 sm:text-6xl ${location.pathname === s.path ? 'text-amber' : ''}`}>
+                    {s.name}
+                  </span>
+                  {visited.has(s.path) && <span className="ml-auto text-sm font-bold text-amber">✓</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+}
