@@ -16,7 +16,7 @@ export default function Footer({ personalData }) {
     if (reduce) return;
     // Giant name rises letter by letter as the footer scrolls in (never clipped sideways)
     animate(root.querySelectorAll('[data-bigname] > span'), {
-      y: ['70%', '0%'],
+      y: ['35%', '0%'],
       delay: stagger(40),
       ease: 'linear',
       autoplay: onScroll({ target: root, enter: 'bottom top', leave: 'bottom bottom', sync: 0.4 }),
@@ -65,7 +65,7 @@ export default function Footer({ personalData }) {
         </div>
       </div>
       <div aria-hidden="true" className="select-none overflow-hidden px-[2vw] pb-4">
-        <div data-bigname className="display flex justify-center whitespace-nowrap text-[10vw] uppercase leading-[0.9] sm:text-[9vw] lg:text-[8.5vw] xl:text-[8rem]">
+        <div data-bigname className="display flex justify-center whitespace-nowrap text-[8vw] uppercase leading-[0.9] sm:text-[7vw] lg:text-[6.5vw] xl:text-[7rem]">
           {(personalData?.name || '').split('').map((ch, i, arr) => (
             <span
               key={i}
@@ -79,7 +79,6 @@ export default function Footer({ personalData }) {
       </div>
       <div className="wrap mono flex flex-wrap justify-between gap-2 border-t-2 border-white/15 py-4 pb-24 text-xs text-[#cfc6ff] sm:pb-4">
         <span>© {new Date().getFullYear()} {personalData?.name}</span>
-        <span>Built with React · anime.js · IconPark · React Bits · Kokonut UI</span>
       </div>
     </footer>
   );

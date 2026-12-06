@@ -66,7 +66,7 @@ export default function Preloader({ name = 'Mansi Roongta' }) {
         ))}
       </div>
       <div data-content className="absolute inset-0 flex flex-col items-center justify-center gap-8 px-6 text-[#101510]">
-        <div className="display flex overflow-hidden text-[14vw] uppercase leading-none md:text-[10vw]">
+        <div className="display flex w-full justify-center overflow-hidden whitespace-nowrap text-[9vw] uppercase leading-none sm:text-[7vw] lg:text-[4.5rem]">
           {name.split('').map((ch, i) => (
             <span key={i} data-char className="inline-block" style={{ whiteSpace: 'pre' }}>
               {ch}
